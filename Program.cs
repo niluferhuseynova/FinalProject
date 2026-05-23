@@ -1,0 +1,57 @@
+using Feane.Context;
+using Feane.Services.Implementations;
+using Feane.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace Feane
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            {
+                options.UseNpgsql(builder.Configuration.GetConnectionString("Default"));
+            });
+
+            builder.Services.AddScoped<IAppearanceService, AppearanceService>();
+            builder.Services.AddScoped<IBookTableService, BookTableService>();
+            builder.Services.AddScoped<ICustomersService, CustomerService>();
+            builder.Services.AddScoped<IDiscountedProductService, DiscountedProductService>();
+            builder.Services.AddScoped<IDishService, DishService>();
+            builder.Services.AddScoped<ISliderService, SliderService>();
+            var app = builder.Build();
+
+
+            app.MapControllerRoute(
+                  name: "areas",
+                  pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
+                );
+
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Home/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
+            app.UseAuthorization();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.Run();
+        }
+    }
+}
