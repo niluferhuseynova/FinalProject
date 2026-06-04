@@ -2,6 +2,7 @@
 using Feane.Services.Implementations;
 using Feane.Services.Interfaces;
 using Feane.ViewModels.Appaeareance;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ using System.Threading.Tasks;
 namespace Feane.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class AppearanceController : Controller
     {
         private readonly IAppearanceService _service;

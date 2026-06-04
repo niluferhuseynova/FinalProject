@@ -24,19 +24,6 @@ namespace Feane.Areas.Admin.Controllers
             var product = await _service.GetAllAsync();
             return View(product);
         }
-        [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreateAsync(BookTableGetVM vm) //parametr list 
-        {
-
-            await _service.CreateAsync(vm);
-            return RedirectToAction(nameof(Index));
-
-        }
         public async Task<IActionResult> Delete(int id)
         {
             await _service.DeleteAsync(id);

@@ -5,25 +5,25 @@
     <div id="customCarousel1" class="carousel slide" data-ride="carousel">
         <div class="carousel-inner">
             <div class="carousel-item active">
-                @foreach(var item in Model.Slider)
+                @foreach (var item in Model.Slider)
                 {
-                <div class="container ">
-                    <div class="row">
-                        <div class="col-md-7 col-lg-6 ">
-                            <div class="detail-box">
-                                <h1>
-                                   @item.Name
-                                </h1>
-                                <p>
+                    <div class="container ">
+                        <div class="row">
+                            <div class="col-md-7 col-lg-6 ">
+                                <div class="detail-box">
+                                    <h1>
+                                        @item.Name
+                                    </h1>
+                                    <p>
                                         @item.Description
-                                </p>
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
                 }
+            </div>
         </div>
-    </div>
 
 </section>
 <!-- end slider section -->
@@ -35,7 +35,7 @@
     <div class="offer_container">
         <div class="container ">
             <div class="row">
-                @foreach(var item in Model.DiscountedProducts)
+                @foreach (var item in Model.DiscountedProducts)
                 {
                     <div class="col-md-6  ">
                         <div class="box ">
@@ -44,65 +44,10 @@
                             </div>
                             <div class="detail-box">
                                 <h5>
-                               @item.Name
-                                <h6>
-                                    <span>@item.Percentage%</span> Off
-                                </h6>
-                              @*   <a href="">
-                                    Order Now
-                                    <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 456.029 456.029" style="enable-background:new 0 0 456.029 456.029;" xml:space="preserve">
-                                    <g>
-                                    <g>
-                                    <path d="M345.6,338.862c-29.184,0-53.248,23.552-53.248,53.248c0,29.184,23.552,53.248,53.248,53.248
-                         c29.184,0,53.248-23.552,53.248-53.248C398.336,362.926,374.784,338.862,345.6,338.862z" />
-                          </g>
-                        </g>
-                                    <g>
-                                    <g>
-                                    <path d="M439.296,84.91c-1.024,0-2.56-0.512-4.096-0.512H112.64l-5.12-34.304C104.448,27.566,84.992,10.67,61.952,10.67H20.48
-                         C9.216,10.67,0,19.886,0,31.15c0,11.264,9.216,20.48,20.48,20.48h41.472c2.56,0,4.608,2.048,5.12,4.608l31.744,216.064
-                         c4.096,27.136,27.648,47.616,55.296,47.616h212.992c26.624,0,49.664-18.944,55.296-45.056l33.28-166.4
-                         C457.728,97.71,450.56,86.958,439.296,84.91z" />
-                          </g>
-                        </g>
-                                    <g>
-                                    <g>
-                                    <path d="M215.04,389.55c-1.024-28.16-24.576-50.688-52.736-50.688c-29.696,1.536-52.224,26.112-51.2,55.296
-                         c1.024,28.16,24.064,50.688,52.224,50.688h1.024C193.536,443.31,216.576,418.734,215.04,389.55z" />
-                          </g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                                    <g>
-                        </g>
-                      </svg>
-                                </a> *@
+                                    @item.Name
+                                    <h6>
+                                        <span>@item.Percentage%</span> Off
+                                    </h6>
                             </div>
                         </div>
                     </div>
@@ -123,43 +68,35 @@
                 Our Menu
             </h2>
         </div>
-@* 
-        <ul class="filters_menu">
-            <li class="active" data-filter="*">All</li>
-            <li data-filter=".burger">Burger</li>
-            <li data-filter=".pizza">Pizza</li>
-            <li data-filter=".pasta">Pasta</li>
-            <li data-filter=".fries">Fries</li>
-        </ul> *@
 
         <div class="filters-content">
             <div class="row grid">
-                @foreach(var item in Model.Dishes)
+                @foreach (var item in Model.Dishes)
                 {
-                    
-                <div class="col-sm-6 col-lg-4 all pizza">
-                    <div class="box">
-                        <div>
-                            <div class="img-box">
-                                <img src="~/images/@item.ImageName" alt="">
-                            </div>
-                            <div class="detail-box">
-                                <h5>
-                                   @item.Name
-                                </h5>
-                                <p>
-                                    @item.Description
-                                </p>
-                                <div class="options">
-                                    <h6>
-                                        $@item.DishPrice
-                                    </h6>
-                                    
+
+                    <div class="col-sm-6 col-lg-4 all pizza">
+                        <div class="box">
+                            <div>
+                                <div class="img-box">
+                                    <img src="~/images/@item.ImageName" alt="">
+                                </div>
+                                <div class="detail-box">
+                                    <h5>
+                                        @item.Name
+                                    </h5>
+                                    <p>
+                                        @item.Description
+                                    </p>
+                                    <div class="options">
+                                        <h6>
+                                            $@item.DishPrice
+                                        </h6>
+
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
                 }
             </div>
         </div>
@@ -176,34 +113,34 @@
 
 <section class="about_section layout_padding">
     <div class="container  ">
-        @foreach(var item in Model.Appeareances)
+        @foreach (var item in Model.Appeareances)
         {
-        <div class="row">
-            <div class="col-md-6 ">
-                <div class="img-box">
-                    <img src="images/@item.ImageName" alt="">
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="detail-box">
-                    <div class="heading_container">
-                        <h2>
-                           @item.Title
-                        </h2>
+            <div class="row">
+                <div class="col-md-6 ">
+                    <div class="img-box">
+                        <img src="images/@item.ImageName" alt="">
                     </div>
-                    <p>
-                        @item.Description
-                    </p>
+                </div>
+                <div class="col-md-6">
+                    <div class="detail-box">
+                        <div class="heading_container">
+                            <h2>
+                                @item.Title
+                            </h2>
+                        </div>
+                        <p>
+                            @item.Description
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
         }
     </div>
 </section>
 
 <!-- end about section -->
 <!-- book section -->
-<section class="book_section layout_padding">
+<section id="book-table" class="book_section layout_padding">
     <div class="container">
         <div class="heading_container">
             <h2>
@@ -213,40 +150,32 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="form_container">
-                    <form action="">
+                    <form method="post" asp-controller="Book" asp-action="Create">
                         <div>
-                            <input type="text" class="form-control" placeholder="Your Name" />
+                            <input type="text" name="Name" class="form-control" placeholder="Your Name" required />
                         </div>
                         <div>
-                            <input type="text" class="form-control" placeholder="Phone Number" />
+                            <input type="text" name="PhoneNumber" class="form-control" placeholder="Phone Number" required />
                         </div>
                         <div>
-                            <input type="email" class="form-control" placeholder="Your Email" />
+                            <input type="email" name="Email" class="form-control" placeholder="Your Email" required />
                         </div>
                         <div>
-                            <select class="form-control nice-select wide">
+                            <select name="PersonNumber" class="form-control nice-select wide" required>
                                 <option value="" disabled selected>
                                     How many persons?
                                 </option>
-                                <option value="">
-                                    2
-                                </option>
-                                <option value="">
-                                    3
-                                </option>
-                                <option value="">
-                                    4
-                                </option>
-                                <option value="">
-                                    5
-                                </option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
                             </select>
                         </div>
                         <div>
-                            <input type="date" class="form-control">
+                            <input type="date" name="Date" class="form-control" required>
                         </div>
                         <div class="btn_box">
-                            <button>
+                            <button type="submit">
                                 Book Now
                             </button>
                         </div>
@@ -254,13 +183,21 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="map_container ">
-                    <div id="googleMap"></div>
+                <div class="map_container shadow rounded overflow-hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.5692098187174!2d49.85778417652887!3d40.37407545823352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40307dc375775d57%3A0x39d9cc337e72979b!2sCrescent%20Mall!5e0!3m2!1sen!2saz!4v1733770874630!5m2!1sen!2saz"
+                            width="100%"
+                            height="430"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
 <!-- end book section -->
 <!-- client section -->
 
@@ -270,45 +207,34 @@
             <h2>
                 What Says Our Customers
             </h2>
+            <div class="d-flex justify-content-center mt-3">
+                <a asp-controller="Customer" asp-action="Create" class="btn text-white px-4 py-2 font-weight-bold shadow-sm"
+                   style="background-color: #ffbe33; border-radius: 20px 20px 20px 20px; transition: all 0.3s ease; font-size: 15px; letter-spacing: 0.5px;">
+                    <i class="fa fa-pencil-square-o mr-2" aria-hidden="true"></i> Give your opinion
+                </a>
+            </div>
         </div>
         <div class="carousel-wrap row ">
             <div class="owl-carousel client_owl-carousel">
-                <div class="item">
-                    <div class="box">
-                        <div class="detail-box">
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
-                            </p>
-                            <h6>
-                                Moana Michell
-                            </h6>
-                            <p>
-                                magna aliqua
-                            </p>
-                        </div>
-                        <div class="img-box">
-                            <img src="images/client1.jpg" alt="" class="box-img">
-                        </div>
-                    </div>
-                </div>
-                <div class="item">
-                    <div class="box">
-                        <div class="detail-box">
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
-                            </p>
-                            <h6>
-                                Mike Hamell
-                            </h6>
-                            <p>
-                                magna aliqua
-                            </p>
-                        </div>
-                        <div class="img-box">
-                            <img src="images/client2.jpg" alt="" class="box-img">
+                @foreach (var item in Model.Customers)
+                {
+                    <div class="item">
+                        <div class="box">
+                            <div class="detail-box">
+                                <p>
+                                    @item.Comment
+                                </p>
+                                <h6>
+                                    @item.Name
+                                </h6>
+                            </div>
+                            <div class="img-box">
+                                <img src="~/images/@item.ImageName" alt="" class="box-img">
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
+
             </div>
         </div>
     </div>

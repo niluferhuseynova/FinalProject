@@ -15,15 +15,15 @@ namespace Feane.Services.Implementations
             _context = context;
         }
 
-        public async Task CreateAsync(BookTableGetVM vm)
+        public async Task CreateAsync(BookTableCreateVM vm)
         {
             BookTable bookTable = new()
             {
-                Date = vm.Date,
-                Email = vm.Email,
-                Name = vm.Name,
-                PersonNumber = vm.PersonNumber,
-                PhoneNumber = vm.PhoneNumber
+                 Name = vm.Name,
+                 Email = vm.Email,
+                 PhoneNumber = vm.PhoneNumber,
+                 PersonNumber = vm.PersonNumber,
+                 Date = vm.Date.ToUniversalTime()
             };
             await _context.BookTables.AddAsync(bookTable);
             await _context.SaveChangesAsync();
@@ -45,7 +45,7 @@ namespace Feane.Services.Implementations
                Id = p.Id,
                Name = p.Name,
                Email = p.Email,
-               Date = DateTime.Now,
+               Date =p.Date,
                PersonNumber = p.PersonNumber,
                PhoneNumber = p.PhoneNumber
            }).ToListAsync();
@@ -53,18 +53,17 @@ namespace Feane.Services.Implementations
 
         public async Task <BookTableUpdateVM> GetByIdAsync(int id)
         {
-           var product = await _context.BookTables.FindAsync(id);
-            if (product is null) return null;
+           var table = await _context.BookTables.FindAsync(id);
+            if (table is null) return null;
 
             return new BookTableUpdateVM
             {
-              Id = product.Id,
-              Date = DateTime.Now,
-              Name = product.Name,
-              Email = product.Email,
-              PersonNumber= product.PersonNumber,
-              PhoneNumber = product.PhoneNumber
-              
+              Id = table.Id,
+              Date =table.Date,
+              Name = table.Name,
+              Email = table.Email,
+              PersonNumber= table.PersonNumber,
+              PhoneNumber = table.PhoneNumber
             };
            
         }
@@ -76,14 +75,12 @@ namespace Feane.Services.Implementations
 
             bookTable.Name = vm.Name;
             bookTable.Email = vm.Email;
-            bookTable.Date = vm.Date;
+            bookTable.Date = vm.Date.ToUniversalTime();
             bookTable.PhoneNumber = vm.PhoneNumber;
             bookTable.PersonNumber = vm.PersonNumber;
 
             _context.BookTables.Update(bookTable);
             await _context.SaveChangesAsync();
-
-           
         }
 
         

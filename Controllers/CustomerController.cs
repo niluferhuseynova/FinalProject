@@ -14,10 +14,9 @@ namespace Feane.Controllers
             _service = service;
         }
 
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var customer = await _service.GetAllAsync();
-            return View(customer);
+            return View();
         }
 
         [HttpGet]
@@ -41,44 +40,9 @@ namespace Feane.Controllers
                 return View(vm);
             }
             await _service.CreateAsync(vm);
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction("Index","Home");
 
         }
-        public async Task<IActionResult> Delete(int id)
-        {
-            await _service.DeleteAsync(id);
-            return RedirectToAction(nameof(Index));
-
-        }
-        [HttpGet]
-        public async Task<IActionResult> Update(int id)
-        {
-            var customers = await _service.GetByIdAsync(id);
-            if (customers == null)
-                return NotFound();
-            return View(customers);
-        }
-        [HttpPost]
-        public async Task<IActionResult> Update(CustomersUpdateVM vm)
-        {
-
-            if (!ModelState.IsValid)
-                return View(vm);
-            if (vm.ImageName != null)
-            {
-                if (!vm.ImageName.CheckSize(2))
-                {
-                    ModelState.AddModelError("Image", "seklin olcusu 2mb-dan cox ola bilmez");
-                    return View(vm);
-                }
-                if (!vm.ImageName.CheckType("image"))
-                {
-                    ModelState.AddModelError("Image", "Zehmet olmasa image data yukleyin");
-                    return View(vm);
-                }
-            }
-            await _service.Update(vm);
-            return RedirectToAction(nameof(Index));
-        }
+       
     }
 }

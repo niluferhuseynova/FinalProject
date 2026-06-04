@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -11,24 +12,24 @@
     <meta name="keywords" content="" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <link rel="shortcut icon" href="images/favicon.png" type="">
+    <link rel="shortcut icon" href="~/images/favicon.png" type="">
 
     <title> Feane </title>
 
     <!-- bootstrap core css -->
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="~/css/bootstrap.css" />
 
     <!--owl slider stylesheet -->
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
     <!-- nice select  -->
-    <link rel="stylesheet" href="~/admin/https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha512-CruCP+TD3yXzlvvijET8wV5WxxEh5H8P4cmz0RFbKK6FlZ2sYl3AEsKlLPHbniXKSrDdFewhbmBK5skbdsASbQ==" crossorigin="anonymous" />
     <!-- font awesome style -->
-    <link href="~/admin/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/css/font-awesome.min.css" rel="stylesheet" />
 
     <!-- Custom styles for this template -->
     <link href="~/css/style.css" rel="stylesheet" />
     <!-- responsive style -->
-    <link href="~/admin/css/responsive.css" rel="stylesheet" />
+    <link href="~/css/responsive.css" rel="stylesheet" />
 
 </head>
 
@@ -36,8 +37,9 @@
 
     <div class="hero_area">
         <div class="bg-box">
-            <img src="images/hero-bg.jpg" alt="">
+            <img src="~/images/hero-bg.jpg" alt="">
         </div>
+
         <!-- header section strats -->
         <header class="header_section">
             <div class="container">
@@ -55,7 +57,7 @@
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav  mx-auto ">
                             <li class="nav-item active">
-                                <a class="nav-link" asp-controller="Home"asp-action="Index">Home <span class="sr-only">(current)</span></a>
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">Home <span class="sr-only">(current)</span></a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Menu" asp-action="Index">Menu</a>
@@ -64,10 +66,40 @@
                                 <a class="nav-link" asp-controller="About" asp-action="Index">About</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" asp-controller="Book" asp-action="Index">Book Table</a>
+                                <a class="nav-link" href="/Home/Index#book-table">Book Table</a>
                             </li>
                         </ul>
-          
+                        <ul class="navbar-nav ml-auto mr-lg-4">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <span class="nav-link text-white">
+                                        👤 @User.Identity.Name
+                                    </span>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">
+                                        Logout
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Account" asp-action="Login">
+                                        Login
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-white" asp-controller="Account" asp-action="Register">
+                                        Register
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </nav>
+            </div>
         </header>
         <!-- end header section -->
         @RenderBody()
@@ -81,24 +113,18 @@
                                 Contact Us
                             </h4>
                             <div class="contact_link_box">
-                                <a href="">
+                                <p>
                                     <i class="fa fa-map-marker" aria-hidden="true"></i>
-                                    <span>
-                                        Location
-                                    </span>
-                                </a>
-                                <a href="">
+                                    <span>Azerbaijan, Baku</span>
+                                </p>
+                                <p>
                                     <i class="fa fa-phone" aria-hidden="true"></i>
-                                    <span>
-                                        Call +01 1234567890
-                                    </span>
-                                </a>
-                                <a href="">
+                                    <span>+994 055 222 22 22</span>
+                                </p>
+                                <p>
                                     <i class="fa fa-envelope" aria-hidden="true"></i>
-                                    <span>
-                                        demo@gmail.com
-                                    </span>
-                                </a>
+                                    <span>Feane@gmail.com</span>
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -108,7 +134,7 @@
                                 Feane
                             </a>
                             <p>
-                                Necessary, making this the first true generator on the Internet. It uses a dictionary of over 200 Latin words, combined with
+                                Müasir,ferqli təamlarla zəngin olan restoranımıza hər kəsi dəvət edirik.
                             </p>
                             <div class="footer_social">
                                 <a href="">
@@ -137,16 +163,13 @@
                             Everyday
                         </p>
                         <p>
-                            10.00 Am -10.00 Pm
+                            10.00 Am - 10.00 Pm
                         </p>
                     </div>
                 </div>
                 <div class="footer-info">
                     <p>
-                        &copy; <span id="displayYear"></span> All Rights Reserved By
-                        <a href="https://html.design/">Free Html Templates</a><br><br>
-                        &copy; <span id="displayYear"></span> Distributed By
-                        <a href="https://themewagon.com/" target="_blank">ThemeWagon</a>
+                        &copy; <span id="displayYear"></span> Created by Nilufer Huseynova
                     </p>
                 </div>
             </div>

@@ -1,6 +1,8 @@
 using Feane.Context;
+using Feane.Models;
 using Feane.Services.Implementations;
 using Feane.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Feane
@@ -13,10 +15,24 @@ namespace Feane
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
             builder.Services.AddDbContext<AppDbContext>(options =>
             {
-                options.UseNpgsql(builder.Configuration.GetConnectionString("Default"));
+                options.UseNpgsql(
+                    builder.Configuration.GetConnectionString("Default"));
             });
+
+            builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.SignIn.RequireConfirmedEmail = false;
+                options.Password.RequiredLength = 8;
+                options.Password.RequireNonAlphanumeric = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireLowercase = true;
+            })
+            .AddEntityFrameworkStores<AppDbContext>()
+            .AddDefaultTokenProviders();
 
             builder.Services.AddScoped<IAppearanceService, AppearanceService>();
             builder.Services.AddScoped<IBookTableService, BookTableService>();
@@ -24,19 +40,19 @@ namespace Feane
             builder.Services.AddScoped<IDiscountedProductService, DiscountedProductService>();
             builder.Services.AddScoped<IDishService, DishService>();
             builder.Services.AddScoped<ISliderService, SliderService>();
+            builder.Services.AddScoped<IAccountService, AccountService>();
+
             var app = builder.Build();
 
-
+            // Area route
             app.MapControllerRoute(
-                  name: "areas",
-                  pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}"
-                );
+                name: "areas",
+                pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
@@ -45,6 +61,7 @@ namespace Feane
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(
