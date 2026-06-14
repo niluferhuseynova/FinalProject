@@ -6,11 +6,8 @@ namespace Feane.ViewModels.DiscountedProduct
 
     {
         public int Id { get; set; }
-        public IFormFile? Image { get; set; }
         [Required]
-        [MaxLength(50)]
-        [MinLength(10)]
-        public string Name { get; set; } = string.Empty;
+        public int DishId { get; set; }
         [Required]
         public double Percentage { get; set; }
     }

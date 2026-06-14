@@ -6,15 +6,14 @@ namespace Feane.ViewModels.BookTable
     {
         [Required]
         [MaxLength(50)]
-        [MinLength(10)]
+        [MinLength(3)]
         public string Name { get; set; } = string.Empty;
         [Required]
         [MaxLength(50)]
-        [MinLength(10)]
         public string PhoneNumber { get; set; } = string.Empty;
         [EmailAddress]
         [Required]
-        public string Email { get; set; } = string.Empty ;
+        public string Email { get; set; } = string.Empty;
         [Required]
         public int PersonNumber { get; set; }
         [Required]

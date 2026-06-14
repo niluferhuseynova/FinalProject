@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Feane")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c9e233d903cf70d619185caa6bb851829a47f359")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c4a6e9f43d54c3b17cc04ed229829023d9e4a697")]
 [assembly: System.Reflection.AssemblyProductAttribute("Feane")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Feane")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

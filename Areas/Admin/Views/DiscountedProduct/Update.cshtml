@@ -1,34 +1,29 @@
 ﻿@using Feane.ViewModels.DiscountedProduct
 @model DiscountedProductUpdateVM
 
-<div class="container">
-    <form method="post" asp-action="Update" enctype="multipart/form-data">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="post" asp-action="Update">
 
-        <div class="form-group">
-            <label asp-for="Id">Id</label>
-            <input asp-for="Id" class="form-control" placeholder="Enter Id" />
-            <span asp-validation-for="Id" class="text-danger"></span>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="DishId" class="form-label">Select Dish (Menu Product)</label>
+                    <select asp-for="DishId" class="form-control" asp-items="@(new SelectList(ViewBag.Dishes, "Id", "Name"))">
+                        <option value="" disabled>-- Choose a Dish --</option>
+                    </select>
+                    <span asp-validation-for="DishId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Percentage" class="form-label">Discount Percentage (%)</label>
+                    <input type="number" asp-for="Percentage" class="form-control" placeholder="Enter Percentage" />
+                    <span asp-validation-for="Percentage" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+            </form>
         </div>
-
-        <div class="form-group">
-            <label asp-for="Name">Name</label>
-            <input asp-for="Name" class="form-control" placeholder="Enter Name" />
-            <span asp-validation-for="Name" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Percentage">Percentage</label>
-            <input asp-for="Percentage" class="form-control" placeholder="Enter Percentage" />
-            <span asp-validation-for="Percentage" class="text-danger"></span>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="Image">Image</label>
-            <input asp-for="Image" type="file" class="form-control" />
-            <span asp-validation-for="Image" class="text-danger"></span>
-        </div>
-
-        <button type="submit" class="btn btn-primary">Update</button>
-
-    </form>
+    </div>
 </div>

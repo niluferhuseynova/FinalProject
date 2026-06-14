@@ -4,10 +4,8 @@ namespace Feane.Models
 {
     public class DiscountedProduct : BaseEntity
     {
-        public string ImageName { get; set; } = null!;
-        public string Name { get; set; } = null!;
-        public double Percentage { get; set; } 
-
-
+        public int DishId { get; set; }
+        public Dish Dish { get; set; } = null!;
+        public double Percentage { get; set; }
     }
 }

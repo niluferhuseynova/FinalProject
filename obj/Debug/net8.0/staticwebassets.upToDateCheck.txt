@@ -161,3 +161,5 @@ wwwroot\images\o2.jpg
 wwwroot\js\bootstrap.js
 wwwroot\js\custom.js
 wwwroot\js\jquery-3.4.1.min.js
+wwwroot\images\55a6b2b1-e402-4ae7-bde5-95991a03a640alma.jpg
+wwwroot\images\d21e641b-ebb0-4cf3-ba4f-c4066f90c0caalma.jpg

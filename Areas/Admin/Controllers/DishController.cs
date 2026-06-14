@@ -1,15 +1,13 @@
 ﻿using Feane.Helper;
-using Feane.Services.Implementations;
 using Feane.Services.Interfaces;
-using Feane.ViewModels.Customers;
-using Feane.ViewModels.DiscountedProduct;
 using Feane.ViewModels.Dish;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Feane.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class DishController : Controller
     {
         private readonly IDishService _service;
@@ -28,7 +26,7 @@ namespace Feane.Areas.Admin.Controllers
         }
 
         [HttpGet]
-       public IActionResult Create()
+        public IActionResult Create()
         {
             return View();
         }
@@ -68,12 +66,12 @@ namespace Feane.Areas.Admin.Controllers
         }
         [HttpPost]
         public async Task<IActionResult> Update(DishUpdateVM vm)
-            {
-                if (!ModelState.IsValid)
-                    return View(vm);
+        {
+            if (!ModelState.IsValid)
+                return View(vm);
 
-                if(vm.Image != null)
-               {
+            if (vm.Image != null)
+            {
 
                 if (!vm.Image.CheckSize(2))
                 {
@@ -85,11 +83,11 @@ namespace Feane.Areas.Admin.Controllers
                     ModelState.AddModelError("Image", "Zehmet olmasa image data yukleyin");
                     return View(vm);
                 }
-                   }
+            }
             await _service.Update(vm);
             return RedirectToAction(nameof(Index));
-        }    
-            
-        } 
+        }
+
     }
+}
 

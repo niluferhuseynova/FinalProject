@@ -15,147 +15,150 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.EntryPointFilePath = 
 build_property.RootNamespace = Feane
 build_property.RootNamespace = Feane
-build_property.ProjectDir = C:\Users\AzEduNet\Desktop\IlkProyekt\Feane\
+build_property.ProjectDir = C:\Users\ASUS\Desktop\Nilufer\FinalProject\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\AzEduNet\Desktop\IlkProyekt\Feane
+build_property.MSBuildProjectDirectory = C:\Users\ASUS\Desktop\Nilufer\FinalProject
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Appearance/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Appearance/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXBwZWFyYW5jZVxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Appearance/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Appearance/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXBwZWFyYW5jZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Appearance/Update.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Appearance/Update.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXBwZWFyYW5jZVxVcGRhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/BookTable/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/BookTable/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQm9va1RhYmxlXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/BookTable/Update.cshtml]
-build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQm9va1RhYmxlXFVwZGF0ZS5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Customers/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Customers/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3VzdG9tZXJzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Customers/Update.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Customers/Update.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3VzdG9tZXJzXFVwZGF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/DiscountedProduct/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/DiscountedProduct/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzY291bnRlZFByb2R1Y3RcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/DiscountedProduct/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/DiscountedProduct/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzY291bnRlZFByb2R1Y3RcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/DiscountedProduct/Update.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/DiscountedProduct/Update.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzY291bnRlZFByb2R1Y3RcVXBkYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Dish/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Dish/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaFxDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Dish/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Dish/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Dish/Update.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Dish/Update.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGlzaFxVcGRhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Home/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Shared/_Layout.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Slider/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Slider/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2xpZGVyXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Slider/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Slider/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2xpZGVyXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/Slider/Update.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/Slider/Update.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2xpZGVyXFVwZGF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/_ViewImports.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Areas/Admin/Views/_ViewStart.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Areas/Admin/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/About/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/About/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWJvdXRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Account/Login.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Account/Register.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Book/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Book/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Book/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Book/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Customer/Create.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Book/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va1xVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Customer/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Customer/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Customer/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Home/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Menu/Index.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Menu/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVudVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/Shared/_Layout.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/_ViewImports.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/AzEduNet/Desktop/IlkProyekt/Feane/Views/_ViewStart.cshtml]
+[C:/Users/ASUS/Desktop/Nilufer/FinalProject/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 

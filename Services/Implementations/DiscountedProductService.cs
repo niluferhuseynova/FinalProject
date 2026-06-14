@@ -1,5 +1,4 @@
 ﻿using Feane.Context;
-using Feane.Helper;
 using Feane.Models;
 using Feane.Services.Interfaces;
 using Feane.ViewModels.DiscountedProduct;
@@ -10,24 +9,18 @@ namespace Feane.Services.Implementations
     public class DiscountedProductService : IDiscountedProductService
     {
         private readonly AppDbContext _context;
-        private readonly IWebHostEnvironment _env;
-        private readonly string _FolderPath;
 
-        public DiscountedProductService(AppDbContext context, IWebHostEnvironment env)
+        public DiscountedProductService(AppDbContext context)
         {
             _context = context;
-            _env = env;
-            _FolderPath = Path.Combine(_env.WebRootPath, "images");
         }
 
         public async Task CreateAsync(DiscountedProductCreateVM vm)
         {
-            string uniqueFileName = await vm.Image.FileUploadAsync(_FolderPath);
             DiscountedProduct discountedProduct = new()
             {
-                Name = vm.Name,
-                Percentage = vm.Percentage,
-                ImageName = uniqueFileName
+                DishId = vm.DishId,
+                Percentage = vm.Percentage
             };
             await _context.DiscountedProducts.AddAsync(discountedProduct);
             await _context.SaveChangesAsync();
@@ -43,13 +36,15 @@ namespace Feane.Services.Implementations
 
         public async Task<List<DiscountedProductGetVM>> GetAllAsync()
         {
-            return await _context.DiscountedProducts.Select(p => new DiscountedProductGetVM()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                ImageName = p.ImageName,
-                Percentage = p.Percentage
-            }).ToListAsync();
+            return await _context.DiscountedProducts
+                .Include(p => p.Dish)
+                .Select(p => new DiscountedProductGetVM()
+                {
+                    Id = p.Id,
+                    Percentage = p.Percentage,
+                    Name = p.Dish.Name,
+                    ImageName = p.Dish.ImageName
+                }).ToListAsync();
         }
 
         public async Task<DiscountedProductUpdateVM> GetByIdAsync(int id)
@@ -60,9 +55,8 @@ namespace Feane.Services.Implementations
             return new DiscountedProductUpdateVM
             {
                 Id = product.Id,
-                Name = product.Name,
-                Percentage = product.Percentage
-
+                Percentage = product.Percentage,
+                DishId = product.DishId
             };
         }
 
@@ -71,17 +65,8 @@ namespace Feane.Services.Implementations
             var product = await _context.DiscountedProducts.FindAsync(vm.Id);
             if (product is null) return;
 
-            if (vm.Image != null)
-            {
-                string newImage = await vm.Image.FileUploadAsync(_FolderPath);
-                string oldImage = Path.Combine(_FolderPath, product.ImageName);
-                ExtensionMethod.DeleteFile(oldImage);
-                product.ImageName = newImage;
-
-            }
-
-            product.Name = vm.Name;
             product.Percentage = vm.Percentage;
+            product.DishId = vm.DishId;
 
             _context.DiscountedProducts.Update(product);
             await _context.SaveChangesAsync();

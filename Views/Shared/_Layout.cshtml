@@ -196,6 +196,26 @@
         </script>
         <!-- End Google Map -->
 
+        <script src="~/js/custom.js"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+        @if (TempData["BookingSuccess"] != null)
+        {
+            <script>
+                Swal.fire({
+                title: 'Uğurlu Əməliyyat!',
+                // DÜZƏLİŞ: Html.Raw() əlavə etdik
+                text: '@Html.Raw(TempData["BookingSuccess"])',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#ffbe33',
+                timer: 4000,
+                timerProgressBar: true
+                });
+            </script>
+        }
+        
 </body>
 
 </html>

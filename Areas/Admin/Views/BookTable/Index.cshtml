@@ -12,6 +12,7 @@
                         <th scope="col">Name</th>
                         <th scope="col">PhoneNumber</th>
                         <th scope="col">Email</th>
+                        <th scope="col">Date</th>
                         <th scope="col">PersonNumber</th>
                         <th scope="col">Actions</th>
                     </tr>
@@ -23,9 +24,9 @@
                             <td>@table.Name</td>
                             <td>@table.PhoneNumber</td>
                             <td>@table.Email</td>
+                            <td>@table.Date</td>
                             <td>@table.PersonNumber</td>
                             <td>
-                                <a asp-action="Update" asp-route-id="@table.Id" class="btn btn-warning btn-sm">Update</a>
                                 <a asp-action="Delete" asp-route-id="@table.Id" class="btn btn-danger btn-sm">Delete</a>
                             </td>
                         </tr>

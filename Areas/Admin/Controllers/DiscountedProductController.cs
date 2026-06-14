@@ -1,21 +1,23 @@
-﻿using Feane.Helper;
-using Feane.Models;
+﻿using Feane.Context;
 using Feane.Services.Interfaces;
-using Feane.ViewModels.Customers;
 using Feane.ViewModels.DiscountedProduct;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.EntityFrameworkCore;
 
 namespace Feane.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class DiscountedProductController : Controller
     {
-        private readonly IDiscountedProductService  _service;
+        private readonly IDiscountedProductService _service;
+        private readonly AppDbContext _context;
 
-        public DiscountedProductController(IDiscountedProductService service)
+        public DiscountedProductController(IDiscountedProductService service, AppDbContext context)
         {
             _service = service;
+            _context = context;
         }
 
         public async Task<IActionResult> Index()
@@ -25,27 +27,21 @@ namespace Feane.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
-          return View();
+            ViewBag.Dishes = await _context.Dishes.ToListAsync();
+            return View();
 
         }
         [HttpPost]
-        public async Task<IActionResult> CreateAsync(DiscountedProductCreateVM vm) 
+        public async Task<IActionResult> CreateAsync(DiscountedProductCreateVM vm)
         {
-           if(!ModelState.IsValid) 
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Dishes = await _context.Dishes.ToListAsync();
                 return View(vm);
+            }
 
-            if (!vm.Image.CheckSize(2))
-            {
-                ModelState.AddModelError("Image", "seklin olcusu 2mb-dan cox ola bilmez");
-                return View(vm);
-            }
-            if (!vm.Image.CheckType("image"))
-            {
-                ModelState.AddModelError("Image", "Zehmet olmasa image data yukleyin");
-                return View(vm);
-            }
             await _service.CreateAsync(vm);
             return RedirectToAction(nameof(Index));
         }
@@ -53,45 +49,34 @@ namespace Feane.Areas.Admin.Controllers
         {
             await _service.DeleteAsync(id);
             return RedirectToAction(nameof(Index));
-        
+
         }
         [HttpGet]
         public async Task<IActionResult> Update(int id)
         {
-            var discountedProduct = await _service.GetByIdAsync(id);
-            DiscountedProductUpdateVM vm = discountedProduct;
-            if (discountedProduct == null)
+            var discountedProductVM = await _service.GetByIdAsync(id);
+            if (discountedProductVM == null)
                 return NotFound();
-            return View(discountedProduct);
+
+            ViewBag.Dishes = await _context.Dishes.ToListAsync();
+
+            return View(discountedProductVM);
         }
-            [HttpPost]
-            public  async Task<IActionResult> Update(DiscountedProductUpdateVM vm)
-            {
+        [HttpPost]
+        public async Task<IActionResult> Update(DiscountedProductUpdateVM vm)
+        {
             if (!ModelState.IsValid)
-                return View(vm);
-
-            if (vm.Image is not null)
             {
-                if (!vm.Image.CheckSize(2))
-                {
-                    ModelState.AddModelError("Image", "seklin olcusu 2mb-dan cox ola bilmez");
-                    return View(vm);
-                }
-
-                if (!vm.Image.CheckType("image"))
-                {
-                    ModelState.AddModelError("Image", "Zehmet olmasa image data yukleyin");
-                    return View(vm);
-                }
+                ViewBag.Dishes = await _context.Dishes.ToListAsync();
+                return View(vm);
             }
 
             await _service.Update(vm);
 
             return RedirectToAction(nameof(Index));
-
         }
 
-        }
+    }
 
-    }   
+}
 

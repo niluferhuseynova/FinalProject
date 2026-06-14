@@ -1,13 +1,13 @@
 ﻿using Feane.Helper;
 using Feane.Services.Interfaces;
-using Feane.ViewModels.Appaeareance;
 using Feane.ViewModels.Customers;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Feane.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class CustomersController : Controller
     {
         private readonly ICustomersService _service;

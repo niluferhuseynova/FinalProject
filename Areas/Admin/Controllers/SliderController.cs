@@ -1,13 +1,12 @@
-﻿using Feane.Services.Implementations;
-using Feane.Services.Interfaces;
-using Feane.ViewModels.Customers;
+﻿using Feane.Services.Interfaces;
 using Feane.ViewModels.Slider;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Feane.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
     public class SliderController : Controller
     {
         private readonly ISliderService _service;
@@ -28,7 +27,7 @@ namespace Feane.Areas.Admin.Controllers
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> CreateAsync(SliderCeateVM vm) 
+        public async Task<IActionResult> CreateAsync(SliderCeateVM vm)
         {
             await _service.CreateAsync(vm);
             return RedirectToAction(nameof(Index));
@@ -54,5 +53,5 @@ namespace Feane.Areas.Admin.Controllers
             await _service.Update(vm);
             return RedirectToAction(nameof(Index));
         }
-        }
+    }
 }
